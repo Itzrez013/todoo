@@ -29,4 +29,8 @@ class LocalStorage {
     return _preferences.setBool('onboarding_completed', value);
   }
 
+  // Clear Storage
+  static Future<bool> clear() async {
+    return _preferences.clear();
+  }
 }

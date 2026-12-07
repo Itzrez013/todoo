@@ -11,13 +11,17 @@ class OnBoard1 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: OnBoardingTemplate(
-        gifName:
-            'assets/static_content/bouncy-calendar-with-marked-day-and-pencil.gif',
-        text: '!خوش اومدی\nبا تودو، می‌تونی کاراتو برنامه‌ریزی کنی',
-        buttonText: 'بعدی',
-        pageNumber: 1,
-        onNext: () => context.go('/onboarding/2'),
+      body: SafeArea(
+        child: Center(
+          child: OnBoardingTemplate(
+            gifName:
+                'assets/static_content/bouncy-calendar-with-marked-day-and-pencil.gif',
+            text: '!خوش اومدی\nبا تودو، می‌تونی کاراتو برنامه‌ریزی کنی',
+            buttonText: 'بعدی',
+            pageNumber: 1,
+            onNext: () => context.go('/onboarding/2'),
+          ),
+        ),
       ),
     );
   }
@@ -29,13 +33,17 @@ class OnBoard2 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: OnBoardingTemplate(
-        gifName:
-            'assets/static_content/bouncy-chat-with-a-support-operator-on-the-phone.gif',
-        text: 'چند ساعت قبل کارت باخبر می‌شی',
-        buttonText: 'بعدی',
-        pageNumber: 2,
-        onNext: () => context.go('/onboarding/3'),
+      body: SafeArea(
+        child: Center(
+          child: OnBoardingTemplate(
+            gifName:
+                'assets/static_content/bouncy-chat-with-a-support-operator-on-the-phone.gif',
+            text: 'چند ساعت قبل کارت باخبر می‌شی',
+            buttonText: 'بعدی',
+            pageNumber: 2,
+            onNext: () => context.go('/onboarding/3'),
+          ),
+        ),
       ),
     );
   }
