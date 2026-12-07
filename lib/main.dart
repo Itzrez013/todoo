@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:todoo/features/onboarding/screens.dart';
 import 'core/themes/app_theme.dart';
+import 'core/storage/local_storage.dart';
+import 'core/app.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await LocalStorage.init();
   runApp(
-    MaterialApp(
-      theme: AppTheme.lightTheme,
-      darkTheme: AppTheme.darkTheme,
-      themeMode: ThemeMode.light,
-      home: OnBoard1(),
-    )
+    App()
   );
 }
