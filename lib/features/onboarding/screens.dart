@@ -66,11 +66,18 @@ class _OnBoard3State extends State<OnBoard3> {
     final name = _nameController.text.trim();
 
     if (name.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('لطفاً اسمت رو وارد کن'),
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Align(
+          alignment: Alignment.centerRight, // or Alignment.bottomRight if you want it at the very bottom right
+          child: Padding(
+            padding: const EdgeInsets.only(left: 8.0), // optional spacing from the edge
+            child: const Text('لطفاً اسمت رو وارد کن'),
+          ),
         ),
-      );
+        duration: const Duration(seconds: 4),
+      ),
+    );
       return;
     }
 
@@ -111,7 +118,7 @@ class _OnBoard3State extends State<OnBoard3> {
               const SizedBox(height: 24),
 
               Text(
-                'نیازی هم به اینترنت نداری!',
+                '!نیازی هم به اینترنت نداری',
                 style: Theme.of(context)
                     .textTheme.headlineMedium,
                 textAlign: TextAlign.center,
