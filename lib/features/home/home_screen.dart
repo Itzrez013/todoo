@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import '../../core/storage/local_storage.dart';
+import '../appbar.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -8,10 +9,11 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final name = LocalStorage.userName ?? 'دوست من';
+    final typography = Theme.of(context).textTheme;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('تودو'),
+        title: ReusableAppBar()
       ),
       body: Center(
         child: Text(

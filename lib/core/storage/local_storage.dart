@@ -1,14 +1,16 @@
-
+import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class LocalStorage {
   LocalStorage._();
 
   static late SharedPreferences _preferences;
+  static final ValueNotifier<bool> darkModeNotifier = ValueNotifier(false);
 
   // Initialize storage
   static Future<void> init() async {
     _preferences = await SharedPreferences.getInstance();
+    darkModeNotifier.value = _preferences.getBool('dark_mode') ?? false;
   }
 
   // User Name
@@ -29,8 +31,24 @@ class LocalStorage {
     return _preferences.setBool('onboarding_completed', value);
   }
 
+  static bool get darkMode {
+    return darkModeNotifier.value;
+  }
+
+  static Future<bool> setDarkMode(bool value) async {
+    final saved = await _preferences.setBool('dark_mode', value);
+    if (saved) {
+      darkModeNotifier.value = value;
+    }
+    return saved;
+  }
+
   // Clear Storage
   static Future<bool> clear() async {
-    return _preferences.clear();
+    final cleared = await _preferences.clear();
+    if (cleared) {
+      darkModeNotifier.value = false;
+    }
+    return cleared;
   }
 }
