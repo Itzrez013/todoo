@@ -101,6 +101,7 @@ class _OnBoard3State extends State<OnBoard3> {
 
   @override
   Widget build(BuildContext context) {
+    TextTheme textTheme = Theme.of(context).textTheme;
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
@@ -119,8 +120,7 @@ class _OnBoard3State extends State<OnBoard3> {
 
               Text(
                 '!نیازی هم به اینترنت نداری',
-                style: Theme.of(context)
-                    .textTheme.headlineMedium,
+                style: textTheme.headlineMedium,
                 textAlign: TextAlign.center,
               ),
 
@@ -128,7 +128,7 @@ class _OnBoard3State extends State<OnBoard3> {
 
               Text(
                 'برای شروع، اسمت رو بهم بگو',
-                style: Theme.of(context).textTheme.bodyLarge,
+                style: textTheme.bodyLarge,
               ),
 
               const SizedBox(height: 24),
@@ -156,7 +156,7 @@ class _OnBoard3State extends State<OnBoard3> {
 
               Text(
                 '3/3',
-                style: Theme.of(context).textTheme.titleMedium,
+                style: textTheme.titleMedium,
               ),
             ],
           ),
