@@ -1,7 +1,9 @@
 
 import 'package:flutter/material.dart';
+import 'package:liquid_glassy_container/liquid_glassy_container.dart';
 import '../../core/storage/local_storage.dart';
 import '../appbar.dart';
+import './widgets.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -34,9 +36,12 @@ class HomeScreen extends StatelessWidget {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.center,
+                        spacing: 10,
                         children: [
                           Text('کار های بعدی',style: Theme.of(context).textTheme.titleLarge,),
-                          
+                          reusableActivities(),
+                          reusableActivities(),
+                          reusableActivities(),
                         ],
                       ),
                     ),
