@@ -36,11 +36,7 @@ class HomeScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Text('کار های بعدی',style: Theme.of(context).textTheme.titleLarge,),
-                          Text('data'),
-                          Text('data'),
-                          Text('data'),
-                          Text('data'),
-                          Text('data'),
+                          
                         ],
                       ),
                     ),

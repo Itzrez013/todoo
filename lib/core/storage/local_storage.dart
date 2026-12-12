@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../features/home/models.dart';
+import 'dart:convert';
 
 class LocalStorage {
   LocalStorage._();
@@ -42,6 +44,37 @@ class LocalStorage {
     }
     return saved;
   }
+
+
+
+Future<void> saveActivities(List<Activity> activities) async {
+  final prefs = await SharedPreferences.getInstance();
+
+  final String encodedData = jsonEncode(
+    activities.map((activity) => activity.toJson()).toList(),
+  );
+
+  await prefs.setString('activities', encodedData);
+}
+
+
+Future<List<Activity>> loadActivities() async {
+  final prefs = await SharedPreferences.getInstance();
+
+  final String? encodedData = prefs.getString('activities');
+
+  if (encodedData == null) {
+    return [];
+  }
+
+  final List<dynamic> decodedData = jsonDecode(encodedData);
+
+  return decodedData
+      .map((item) => Activity.fromJson(item))
+      .toList();
+}
+
+
 
   // Clear Storage
   static Future<bool> clear() async {
