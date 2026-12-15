@@ -47,7 +47,7 @@ class LocalStorage {
 
 
 
-Future<void> saveActivities(List<Activity> activities) async {
+static Future<void> saveActivities(List<Activity> activities) async {
   final prefs = await SharedPreferences.getInstance();
 
   final String encodedData = jsonEncode(
@@ -58,7 +58,7 @@ Future<void> saveActivities(List<Activity> activities) async {
 }
 
 
-Future<List<Activity>> loadActivities() async {
+static Future<List<Activity>> loadActivities() async {
   final prefs = await SharedPreferences.getInstance();
 
   final String? encodedData = prefs.getString('activities');

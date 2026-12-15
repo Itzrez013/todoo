@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:todoo/features/home/models.dart';
+import 'package:todoo/core/storage/local_storage.dart';
 
 class InfoItem extends StatelessWidget {
   final IconData icon;
@@ -24,10 +26,10 @@ class InfoItem extends StatelessWidget {
         vertical: 8,
       ),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.10),
+        color: color.withValues(alpha: 0.10),
         borderRadius: BorderRadius.circular(15),
         border: Border.all(
-          color: color.withOpacity(0.25),
+          color: color.withValues(alpha: 0.25),
         ),
       ),
       child: Column(
@@ -64,15 +66,24 @@ class InfoItem extends StatelessWidget {
 
 
 class reusableActivities extends StatelessWidget {
-  const new({super.key});
+  const reusableActivities({super.key});
+
 
   @override
   Widget build(BuildContext context) {
-    return                           Padding(
+    final colorsScheme = Theme.of(context).colorScheme;
+    final typography = Theme.of(context).textTheme;
+    bool darkMode = LocalStorage.darkMode;
+    List<Color> colors = darkMode ? [Theme.of(context).primaryColorLight] : [Theme.of(context).primaryColorDark];
+    return FutureBuilder<List<Activity>>(
+      future: LocalStorage.loadActivities(),
+      builder: (context, snapshot) {
+        final activities = snapshot.data ?? <Activity>[];
+        if (activities.isNotEmpty) {
+          return Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 14),
                             child: Row(
                               children: [
-
                                 Expanded(
                                   flex: 2,
                                   child: InfoItem(
@@ -108,9 +119,28 @@ class reusableActivities extends StatelessWidget {
                                     color: Theme.of(context).colorScheme.primary,
                                   ),
                                 ),
-                                // Notification status
                               ],
                             ),
                           );
+        }
+                    return  Container(
+                      margin: EdgeInsets.fromLTRB(20, 20, 20, 10),
+                      height: 200,
+                      width: 400,
+                      decoration: BoxDecoration(borderRadius: BorderRadius.circular(20),color: colorsScheme.primary,gradient: LinearGradient(colors: colors,begin: Alignment.topCenter,end: Alignment.bottomRight,tileMode: darkMode ? TileMode.clamp : TileMode.mirror),boxShadow: [BoxShadow(color: darkMode ? Colors.white.withValues(alpha: 0.11) : Colors.black.withValues(alpha: 0.4),offset: const Offset(0, 10),blurRadius: 10,spreadRadius: 2)]),
+                      child: Padding(
+                        padding: const EdgeInsets.all(20),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          spacing: 10,
+                          children: [
+                            Text('!هنوز کاری اضافه نکردی',style: Theme.of(context).textTheme.titleLarge,),
+                          ],
+                        ),
+                      ),
+                    );
+      },
+    );
   }
 }
