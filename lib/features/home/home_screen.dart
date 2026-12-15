@@ -33,8 +33,8 @@ class HomeScreen extends StatelessWidget {
                     decoration: BoxDecoration(borderRadius: BorderRadius.circular(20),color: colorsScheme.primary,gradient: LinearGradient(colors: colors,begin: Alignment.topCenter,end: Alignment.bottomRight,tileMode: darkMode ? TileMode.clamp : TileMode.mirror),boxShadow: [BoxShadow(color: darkMode ? Colors.white.withValues(alpha: 0.11) : Colors.black.withValues(alpha: 0.4),offset: const Offset(0, 10),blurRadius: 10,spreadRadius: 2)]),
                     child:Column(
                       children: [
-                            Text('کار های بعدی',style: Theme.of(context).textTheme.titleLarge,),
-                            reusableActivities(),
+                            Text('کار های بعدی',style: typography.titleLarge,),
+                            ReusableActivities(),
                       ],
                     )
                   ),
